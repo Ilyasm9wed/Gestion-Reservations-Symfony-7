@@ -1,37 +1,112 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Events{% endblock %}
+{% block title %}Discover Events - EventPlace{% endblock %}
 
 {% block body %}
-<div class="container py-5">
-  <div class="d-flex justify-content-between mb-4 align-items-center">
-    <h2 class="h4">Upcoming Events</h2>
-    <a href="{{ path('book_select') }}" class="btn btn-primary btn-sm btn-ripple">Book Now</a>
-  </div>
+<div class="py-16 bg-gradient-to-br from-white via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 min-h-[calc(100vh-4rem)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 gap-6">
+      <div data-aos="fade-up">
+        <h1 class="text-5xl md:text-6xl font-800 mb-2">
+          <span class="gradient-text">Discover Events</span>
+        </h1>
+        <p class="text-lg text-slate-600 dark:text-slate-400">Find and book from thousands of premium experiences</p>
+      </div>
+      <a href="{{ path('book_select') }}" data-aos="fade-up" data-aos-delay="100" class="px-6 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-600 hover:shadow-lg btn-primary-hover transition-all inline-flex items-center gap-2">
+        <i class="fas fa-calendar-check"></i> Book Now
+      </a>
+    </div>
 
-  <div class="row g-4">
-    {% for event in events %}
-      <div class="col-md-6 col-lg-4">
-        <article class="event-card" data-aos="fade-up">
-          <a href="{{ path('event_show',{id:event.id}) }}" class="d-block">
-            <img src="{{ asset(event.imagePath ?: 'images/event-placeholder.jpg') }}" alt="{{ event.title }}">
-          </a>
-          <div class="p-3">
-            <h5 class="mb-1"><a href="{{ path('event_show',{id:event.id}) }}" class="text-dark text-decoration-none">{{ event.title }}</a></h5>
-            <p class="small text-muted">{{ event.startDate|date('D, d M Y H:i') }} • {{ event.price }}$</p>
-            <p class="small text-truncate">{{ event.description }} </p>
-            <div class="d-flex justify-content-between align-items-center mt-2">
-              <a href="{{ path('book_tickets',{id:event.id}) }}" class="btn btn-outline-primary btn-sm">Reserve</a>
-              <a href="{{ path('event_show',{id:event.id}) }}" class="btn btn-link btn-sm">Details</a>
+    <!-- Events Grid -->
+    {% if events|length > 0 %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for event in events %}
+          <div data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}" class="glass-effect rounded-2xl overflow-hidden hover:shadow-xl transition-all group">
+            <!-- Image Placeholder with Gradient -->
+            <div class="relative h-48 bg-gradient-to-br from-primary via-secondary to-primary overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-primary/60 to-secondary/60 group-hover:opacity-75 transition-all"></div>
+              <div class="absolute inset-0 flex items-center justify-center text-white">
+                <i class="fas fa-ticket-alt text-6xl opacity-20"></i>
+              </div>
+              <!-- Status Badge -->
+              <div class="absolute top-4 right-4 px-3 py-1 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-full text-xs font-700 text-primary">
+                {% if event.isPublished %}
+                  <i class="fas fa-check-circle"></i> Available
+                {% else %}
+                  <span class="text-yellow-600">Coming Soon</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+              <!-- Title -->
+              <a href="{{ path('event_show', {id: event.id}) }}" class="block group-hover:text-primary transition-all">
+                <h3 class="text-xl font-800 mb-2 line-clamp-2">{{ event.title }}</h3>
+              </a>
+
+              <!-- Description -->
+              <p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-2 mb-4">
+                {{ event.description|striptags }}
+              </p>
+
+              <!-- Event Details -->
+              <div class="space-y-3 py-4 border-t border-b border-slate-200 dark:border-slate-700 mb-4">
+                <div class="flex items-center gap-3 text-sm">
+                  <i class="fas fa-calendar-alt text-primary w-5"></i>
+                  <span class="text-slate-600 dark:text-slate-400">{{ event.startDate|date('M d, Y') }}</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm">
+                  <i class="fas fa-clock text-primary w-5"></i>
+                  <span class="text-slate-600 dark:text-slate-400">{{ event.startDate|date('g:i A') }}</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm">
+                  <i class="fas fa-users text-primary w-5"></i>
+                  <span class="text-slate-600 dark:text-slate-400">{{ event.capacity }} spots available</span>
+                </div>
+                {% if event.createdBy %}
+                  <div class="flex items-center gap-3 text-sm pt-2 border-t border-slate-200 dark:border-slate-700">
+                    <i class="fas fa-user-tie text-primary w-5"></i>
+                    <span class="text-slate-600 dark:text-slate-400">by <span class="font-600 text-slate-900 dark:text-white">{{ event.createdBy.firstName }} {{ event.createdBy.lastName }}</span></span>
+                  </div>
+                {% endif %}
+              </div>
+
+              <!-- Price and Action -->
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Starting at</span>
+                  <div class="text-2xl font-800 gradient-text">${{ event.price }}</div>
+                </div>
+                <div class="flex gap-2">
+                  <a href="{{ path('event_show', {id: event.id}) }}" class="px-3 py-2 rounded-lg border-2 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white hover:border-primary hover:text-primary transition-all font-600 text-sm">
+                    <i class="fas fa-info-circle"></i>
+                  </a>
+                  <a href="{{ path('book_tickets', {id: event.id}) }}" class="px-4 py-2 rounded-lg bg-gradient-to-r from-primary to-secondary text-white hover:shadow-lg btn-primary-hover transition-all font-600 text-sm">
+                    Book <i class="fas fa-arrow-right ml-1"></i>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-        </article>
+        {% endfor %}
       </div>
     {% else %}
-      <div class="col-12 text-center">
-        <p>No events found.</p>
+      <!-- Empty State -->
+      <div class="flex flex-col items-center justify-center py-20 text-center">
+        <div class="text-6xl mb-4 text-slate-300 dark:text-slate-700">
+          <i class="fas fa-calendar-times"></i>
+        </div>
+        <h3 class="text-2xl font-800 mb-2">No Events Available</h3>
+        <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-md">
+          There are currently no events available. Check back soon for amazing experiences coming your way!
+        </p>
+        <a href="{{ path('app_home') }}" class="px-6 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-600 hover:shadow-lg btn-primary-hover transition-all inline-flex items-center gap-2">
+          <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
       </div>
-    {% endfor %}
+    {% endif %}
   </div>
 </div>
 {% endblock %}

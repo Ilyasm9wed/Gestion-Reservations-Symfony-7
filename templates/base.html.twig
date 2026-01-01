@@ -1,50 +1,224 @@
 <!doctype html>
-<html>
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}EventPlace{% endblock %}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('build/app.css') }}">
+    <title>{% block title %}EventPlace - Premium Event Management{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#6366f1',
+              secondary: '#8b5cf6',
+            },
+            backdropFilter: {
+              'none': 'none',
+              'sm': 'blur(4px)',
+              'md': 'blur(12px)',
+              'lg': 'blur(20px)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+      
+      * { font-family: 'Inter', sans-serif; }
+      
+      /* Glassmorphism */
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .dark .glass-effect {
+        background: rgba(15, 23, 42, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      /* Smooth transitions */
+      .transition-all { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+      
+      /* Gradient text */
+      .gradient-text {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      /* Button hover effects */
+      .btn-primary-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+      }
+      
+      /* Navbar scroll effect */
+      .navbar-scroll {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+      }
+      
+      .dark .navbar-scroll {
+        background: rgba(15, 23, 42, 0.95);
+      }
+      
+      /* Smooth animations */
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      @keyframes gradient-shift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      
+      .animate-in { animation: fadeInUp 0.6s ease-out; }
+      
+      .gradient-animate {
+        background-size: 200% 200%;
+        animation: gradient-shift 8s ease infinite;
+      }
+    </style>
     {% block stylesheets %}{% endblock %}
   </head>
-  <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent px-3">
-      <div class="container">
-        <a class="navbar-brand fw-bold" href="{{ path('app_home') }}">EventPlace</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+  <body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all" id="navbar">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <a href="{{ path('app_home') }}" class="flex items-center gap-2">
+            <div class="gradient-text text-2xl font-800"><i class="fas fa-calendar-star"></i></div>
+            <span class="hidden sm:block font-800 text-xl gradient-text">EventPlace</span>
+          </a>
 
-        <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-            <li class="nav-item"><a class="nav-link" href="{{ path('event_list') }}">Events</a></li>
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center gap-8">
+            <a href="{{ path('event_list') }}" class="text-slate-600 dark:text-slate-300 hover:text-primary transition-all font-500">Events</a>
+            
             {% if is_granted('IS_AUTHENTICATED_FULLY') %}
-              <li class="nav-item"><a class="nav-link" href="{{ path('app_dashboard') }}">My Bookings</a></li>
-              <li class="nav-item ms-2"><a class="btn btn-outline-light btn-sm" href="{{ path('logout') }}">Logout</a></li>
+              {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin_events') }}" class="text-slate-600 dark:text-slate-300 hover:text-primary transition-all font-500">Manage Events</a>
+              {% else %}
+                <a href="{{ path('client_bookings_index') }}" class="text-slate-600 dark:text-slate-300 hover:text-primary transition-all font-500">My Bookings</a>
+              {% endif %}
+              <div class="flex items-center gap-3">
+                <span class="text-sm text-slate-500">{{ app.user.email }}</span>
+                <a href="{{ path('logout') }}" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all font-600 text-sm">
+                  Logout
+                </a>
+              </div>
             {% else %}
-              <li class="nav-item ms-2"><a class="btn btn-outline-light btn-sm" href="{{ path('app_register') }}">Sign up</a></li>
-              <li class="nav-item ms-2"><a class="btn btn-outline-light btn-sm" href="{{ path('login') }}">Sign in</a></li>
+              <a href="{{ path('app_register') }}" class="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary transition-all font-600 text-sm">
+                Sign Up
+              </a>
+              <a href="{{ path('login') }}" class="px-5 py-2 rounded-lg bg-gradient-to-r from-primary to-secondary text-white hover:shadow-lg btn-primary-hover transition-all font-600 text-sm">
+                Sign In
+              </a>
             {% endif %}
-          </ul>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button class="md:hidden" id="mobile-menu-btn">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+        <div class="px-4 py-4 space-y-3">
+          <a href="{{ path('event_list') }}" class="block text-slate-600 dark:text-slate-300 hover:text-primary transition-all font-500">Events</a>
+          
+          {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+            {% if is_granted('ROLE_ADMIN') %}
+              <a href="{{ path('admin_events') }}" class="block text-slate-600 dark:text-slate-300 hover:text-primary transition-all font-500">Manage Events</a>
+            {% else %}
+              <a href="{{ path('client_bookings_index') }}" class="block text-slate-600 dark:text-slate-300 hover:text-primary transition-all font-500">My Bookings</a>
+            {% endif %}
+            <a href="{{ path('logout') }}" class="block w-full px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all font-600 text-center">
+              Logout
+            </a>
+          {% else %}
+            <a href="{{ path('app_register') }}" class="block w-full px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary transition-all font-600 text-center">
+              Sign Up
+            </a>
+            <a href="{{ path('login') }}" class="block w-full px-4 py-2 rounded-lg bg-gradient-to-r from-primary to-secondary text-white hover:shadow-lg btn-primary-hover transition-all font-600 text-center">
+              Sign In
+            </a>
+          {% endif %}
         </div>
       </div>
     </nav>
 
-    <main>
+    <!-- Main Content -->
+    <main class="pt-16">
       {% block body %}{% endblock %}
     </main>
 
-    <footer class="py-5 mt-5 bg-light">
-      <div class="container text-muted small">© {{ "now"|date('Y') }} EventPlace</div>
+    <!-- Footer -->
+    <footer class="bg-slate-900 dark:bg-slate-950 text-slate-400 py-12 mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <div class="gradient-text font-800 text-lg mb-4">EventPlace</div>
+            <p class="text-sm">Premium event management platform</p>
+          </div>
+          <div>
+            <h4 class="font-600 text-white mb-4">Product</h4>
+            <ul class="space-y-2 text-sm"><li><a href="#" class="hover:text-primary transition-all">Events</a></li></ul>
+          </div>
+          <div>
+            <h4 class="font-600 text-white mb-4">Company</h4>
+            <ul class="space-y-2 text-sm"><li><a href="#" class="hover:text-primary transition-all">About</a></li></ul>
+          </div>
+          <div>
+            <h4 class="font-600 text-white mb-4">Legal</h4>
+            <ul class="space-y-2 text-sm"><li><a href="#" class="hover:text-primary transition-all">Privacy</a></li></ul>
+          </div>
+        </div>
+        <div class="border-t border-slate-800 pt-8 flex justify-between items-center">
+          <p class="text-sm">© {{ "now"|date('Y') }} EventPlace. All rights reserved.</p>
+          <div class="flex gap-4">
+            <a href="#" class="hover:text-primary transition-all"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="hover:text-primary transition-all"><i class="fab fa-github"></i></a>
+            <a href="#" class="hover:text-primary transition-all"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ asset('build/app.js') }}"></script>
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script>document.addEventListener('DOMContentLoaded', function(){ AOS.init(); });</script>
+    <script>
+      // Navbar scroll effect
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 10) {
+          navbar.classList.add('navbar-scroll');
+        } else {
+          navbar.classList.remove('navbar-scroll');
+        }
+      });
 
+      // Mobile menu toggle
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      // AOS initialization
+      AOS.init({ duration: 800, once: true });
+    </script>
+    <script src="{{ asset('build/app.js') }}"></script>
     {% block javascripts %}{% endblock %}
   </body>
 </html>

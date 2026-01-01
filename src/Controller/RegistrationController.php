@@ -26,7 +26,10 @@ class RegistrationController extends AbstractController
             $plain = $form->get('plainPassword')->getData();
             $hashed = $passwordHasher->hashPassword($user, $plain);
             $user->setPassword($hashed);
-            $user->setRoles(['ROLE_USER']);
+            
+            // Get the selected role from the form
+            $userRole = $form->get('userRole')->getData();
+            $user->setRoles([$userRole]);
 
             $em->persist($user);
             $em->flush();

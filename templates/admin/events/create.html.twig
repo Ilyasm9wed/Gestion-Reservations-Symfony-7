@@ -1,0 +1,103 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% if event.id %}Edit{% else %}Create{% endif %} Event{% endblock %}
+
+{% block body %}
+<div class="py-16 bg-gradient-to-br from-white via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 min-h-[calc(100vh-4rem)]">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-800 mb-2">{% if event.id %}Edit Event{% else %}Create New Event{% endif %}</h1>
+      <p class="text-slate-600 dark:text-slate-400">Fill in the details below to {% if event.id %}update{% else %}create{% endif %} your event</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="glass-effect rounded-2xl p-8">
+      <form method="POST" class="space-y-6">
+        <!-- Title -->
+        <div>
+          <label for="title" class="block text-sm font-700 text-slate-900 dark:text-white mb-2">
+            Event Title <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="title" name="title" value="{{ event.title ?? '' }}" required
+                 class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                 placeholder="e.g., Summer Music Festival">
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label for="description" class="block text-sm font-700 text-slate-900 dark:text-white mb-2">
+            Description <span class="text-red-500">*</span>
+          </label>
+          <textarea id="description" name="description" required rows="4"
+                    class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none"
+                    placeholder="Describe your event in detail">{{ event.description ?? '' }}</textarea>
+        </div>
+
+        <!-- Location -->
+        <div>
+          <label for="location" class="block text-sm font-700 text-slate-900 dark:text-white mb-2">
+            Location <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="location" name="location" value="{{ event.location ?? '' }}" required
+                 class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                 placeholder="e.g., Central Park, New York">
+        </div>
+
+        <!-- Date & Time -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="startDate" class="block text-sm font-700 text-slate-900 dark:text-white mb-2">
+              Start Date & Time <span class="text-red-500">*</span>
+            </label>
+            <input type="datetime-local" id="startDate" name="startDate" value="{% if event.startDate %}{{ event.startDate|date('Y-m-d\\TH:i') }}{% endif %}" required
+                   class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+          </div>
+
+          <div>
+            <label for="endDate" class="block text-sm font-700 text-slate-900 dark:text-white mb-2">
+              End Date & Time <span class="text-red-500">*</span>
+            </label>
+            <input type="datetime-local" id="endDate" name="endDate" value="{% if event.endDate %}{{ event.endDate|date('Y-m-d\\TH:i') }}{% endif %}" required
+                   class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+          </div>
+        </div>
+
+        <!-- Price & Capacity -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="price" class="block text-sm font-700 text-slate-900 dark:text-white mb-2">
+              Price per Ticket <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute left-4 top-3 text-slate-600 dark:text-slate-400 font-600">$</span>
+              <input type="number" id="price" name="price" step="0.01" value="{{ event.price ?? '' }}" required
+                     class="w-full px-4 py-3 pl-8 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                     placeholder="49.99">
+            </div>
+          </div>
+
+          <div>
+            <label for="capacity" class="block text-sm font-700 text-slate-900 dark:text-white mb-2">
+              Total Capacity <span class="text-red-500">*</span>
+            </label>
+            <input type="number" id="capacity" name="capacity" value="{{ event.capacity ?? '' }}" required
+                   class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                   placeholder="500">
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-3 pt-6 border-t border-slate-200 dark:border-slate-700">
+          <a href="{{ path('admin_events') }}" class="flex-1 px-6 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-600 hover:border-primary hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-center">
+            <i class="fas fa-arrow-left mr-2"></i> Cancel
+          </a>
+          <button type="submit" class="flex-1 px-6 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-600 hover:shadow-lg btn-primary-hover transition-all">
+            <i class="fas fa-save mr-2"></i> {% if event.id %}Update{% else %}Create{% endif %} Event
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

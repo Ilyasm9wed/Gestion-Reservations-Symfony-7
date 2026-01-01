@@ -1,35 +1,166 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}Create Your Account - EventPlace{% endblock %}
 
 {% block body %}
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card p-4" data-aos="fade-up">
-        <h3 class="mb-3">Create account</h3>
+<div class="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white via-blue-50 to-indigo-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900">
+  <div class="absolute inset-0 opacity-20">
+    <div class="absolute top-20 right-10 w-96 h-96 bg-secondary rounded-full mix-blend-multiply filter blur-3xl"></div>
+  </div>
 
-        {% for label, messages in app.flashes %}
-          {% for message in messages %}
-            <div class="alert alert-{{ label == 'error' ? 'danger' : (label == 'success' ? 'success' : 'info') }}" role="alert">{{ message }}</div>
-          {% endfor %}
-        {% endfor %}
+  <div class="relative w-full max-w-md">
+    <!-- Back Button -->
+    <a href="{{ path('app_home') }}" class="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-all mb-8">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
 
-        {{ form_start(registrationForm) }}
-          <div class="mb-2">{{ form_row(registrationForm.email) }}</div>
-          <div class="mb-2">{{ form_row(registrationForm.firstName) }}</div>
-          <div class="mb-2">{{ form_row(registrationForm.lastName) }}</div>
-          <div class="mb-2">{{ form_row(registrationForm.plainPassword.first) }}</div>
-          <div class="mb-2">{{ form_row(registrationForm.plainPassword.second) }}</div>
-          <div class="d-grid">
-            <button class="btn btn-primary btn-ripple" type="submit">Register</button>
-          </div>
-        {{ form_end(registrationForm) }}
-
-        <hr>
-        <p class="small mb-0">Already have an account? <a href="{{ path('login') }}">Sign in</a></p>
+    <!-- Card -->
+    <div class="glass-effect rounded-2xl p-8 md:p-10 hover:shadow-xl transition-all">
+      <div class="text-center mb-8">
+        <div class="inline-block mb-4">
+          <div class="gradient-text text-4xl"><i class="fas fa-calendar-star"></i></div>
+        </div>
+        <h1 class="text-3xl font-800 mb-2">Create Account</h1>
+        <p class="text-slate-600 dark:text-slate-400">Join thousands discovering premium events</p>
       </div>
+
+      {% for label, messages in app.flashes %}
+        {% for message in messages %}
+          <div class="mb-6 p-4 rounded-lg bg-{{ label == 'error' ? 'red' : 'green' }}-50 dark:bg-{{ label == 'error' ? 'red' : 'green' }}-900/20 border border-{{ label == 'error' ? 'red' : 'green' }}-200 dark:border-{{ label == 'error' ? 'red' : 'green' }}-800">
+            <p class="text-{{ label == 'error' ? 'red' : 'green' }}-700 dark:text-{{ label == 'error' ? 'red' : 'green' }}-300 text-sm">
+              <i class="fas fa-{{ label == 'error' ? 'exclamation-circle' : 'check-circle' }} mr-2"></i>{{ message }}
+            </p>
+          </div>
+        {% endfor %}
+      {% endfor %}
+
+      {{ form_start(registrationForm, {'attr': {'class': 'space-y-4', 'novalidate': true}}) }}
+
+        <!-- Name Row -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-600 text-slate-900 dark:text-white mb-2">First Name</label>
+            {{ form_widget(registrationForm.firstName, {'attr': {'class': 'w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all', 'placeholder': 'John'}}) }}
+          </div>
+          <div>
+            <label class="block text-sm font-600 text-slate-900 dark:text-white mb-2">Last Name</label>
+            {{ form_widget(registrationForm.lastName, {'attr': {'class': 'w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all', 'placeholder': 'Doe'}}) }}
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-600 text-slate-900 dark:text-white mb-2">Email Address</label>
+          {{ form_widget(registrationForm.email, {'attr': {'class': 'w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all', 'placeholder': 'you@example.com'}}) }}
+        </div>
+
+        <!-- Account Type Selection -->
+        <div class="py-4">
+          <label class="block text-sm font-600 text-slate-900 dark:text-white mb-4">Account Type</label>
+          <div class="space-y-3">
+            {% for choice in registrationForm.userRole.vars.choices %}
+              <label class="flex items-center p-4 rounded-lg border-2 border-slate-200 dark:border-slate-700 cursor-pointer hover:border-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all">
+                <input type="radio" name="registration[userRole]" value="{{ choice.value }}" 
+                       {% if registrationForm.userRole.vars.data == choice.value %}checked{% endif %}
+                       class="w-4 h-4 rounded-full border-slate-300 text-primary focus:ring-primary cursor-pointer">
+                <div class="ml-3 flex-1">
+                  {% if choice.value == 'ROLE_CLIENT' %}
+                    <div class="font-600 text-slate-900 dark:text-white">Client - Book Events</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Browse and reserve event tickets</div>
+                  {% else %}
+                    <div class="font-600 text-slate-900 dark:text-white">Admin - Manage Events</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Create and manage your events</div>
+                  {% endif %}
+                </div>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+        {{ form_widget(registrationForm.userRole, {'attr': {'class': 'hidden'}}) }}
+
+        <!-- Password -->
+        <div>
+          <label class="block text-sm font-600 text-slate-900 dark:text-white mb-2">Password</label>
+          <div class="relative">
+            {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all', 'placeholder': 'Min 6 characters', 'type': 'password'}}) }}
+            <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-all toggle-password">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+          <label class="block text-sm font-600 text-slate-900 dark:text-white mb-2">Confirm Password</label>
+          {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'w-full px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all', 'placeholder': 'Confirm password', 'type': 'password'}}) }}
+        </div>
+
+        <!-- Terms Checkbox -->
+        <div class="flex items-start gap-3 pt-2">
+          <input type="checkbox" id="terms" required class="mt-1 w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer">
+          <label for="terms" class="text-sm text-slate-600 dark:text-slate-400 cursor-pointer">
+            I agree to the <a href="#" class="text-primary hover:text-secondary font-600 transition-all">Terms of Service</a> and <a href="#" class="text-primary hover:text-secondary font-600 transition-all">Privacy Policy</a>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full mt-6 px-6 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-600 hover:shadow-lg btn-primary-hover transition-all flex items-center justify-center gap-2"
+        >
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+
+      {{ form_end(registrationForm) }}
+
+      <!-- Divider -->
+      <div class="flex items-center gap-3 my-6">
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+        <span class="text-xs text-slate-500 dark:text-slate-400">OR</span>
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+      </div>
+
+      <!-- Social Signup -->
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" class="px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 hover:border-primary hover:bg-slate-50 dark:hover:bg-slate-800 transition-all font-600 text-sm flex items-center justify-center gap-2">
+          <i class="fab fa-google"></i> Google
+        </button>
+        <button type="button" class="px-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 hover:border-primary hover:bg-slate-50 dark:hover:bg-slate-800 transition-all font-600 text-sm flex items-center justify-center gap-2">
+          <i class="fab fa-facebook"></i> Facebook
+        </button>
+      </div>
+
+      <!-- Sign In Link -->
+      <p class="text-center text-slate-600 dark:text-slate-400 text-sm mt-6">
+        Already have an account?
+        <a href="{{ path('login') }}" class="text-primary hover:text-secondary font-700 transition-all">
+          Sign in here
+        </a>
+      </p>
+    </div>
+
+    <!-- Security Badge -->
+    <div class="text-center mt-6 text-slate-500 dark:text-slate-400 text-xs flex items-center justify-center gap-2">
+      <i class="fas fa-lock text-green-500"></i> Your information is encrypted and safe
     </div>
   </div>
 </div>
+
+<script>
+  document.querySelectorAll('.toggle-password').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const input = this.previousElementSibling;
+      const icon = this.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+  });
+</script>
 {% endblock %}

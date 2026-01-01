@@ -18,8 +18,8 @@ class Reservation
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?User $user = null;
 
-    #[ORM\ManyToOne(targetEntity: Event::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    #[ORM\ManyToOne(targetEntity: Event::class, inversedBy: 'reservations')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
     private ?Event $event = null;
 
     #[ORM\Column(type: 'integer')]
@@ -67,7 +67,7 @@ class Reservation
         return $this->event;
     }
 
-    public function setEvent(Event $event): self
+    public function setEvent(?Event $event): self
     {
         $this->event = $event;
 

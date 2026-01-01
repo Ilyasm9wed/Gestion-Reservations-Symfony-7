@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\User;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
@@ -20,6 +21,17 @@ class RegistrationType extends AbstractType
             ->add('email', EmailType::class)
             ->add('firstName')
             ->add('lastName')
+            ->add('userRole', ChoiceType::class, [
+                'label' => 'Account Type',
+                'choices' => [
+                    'Client - Book Events' => 'ROLE_CLIENT',
+                    'Admin - Manage Events' => 'ROLE_ADMIN',
+                ],
+                'mapped' => false,
+                'expanded' => true,
+                'multiple' => false,
+                'data' => 'ROLE_CLIENT',
+            ])
             ->add('plainPassword', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'first_options' => ['label' => 'Password'],
