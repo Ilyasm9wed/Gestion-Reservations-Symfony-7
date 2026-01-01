@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home - EventPlace{% endblock %}
+
+{% block body %}
+  <section class="hero" data-aos="fade-up">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-7 text-white">
+          <p class="subtitle mb-2">Find Your Next Experience</p>
+          <h1 class="display-5 fw-bold">Discover & Promote Upcoming Events</h1>
+          <p class="lead text-white-50">Explore curated events near you and reserve seats instantly.</p>
+          <a href="{{ path('event_list') }}" class="btn btn-primary btn-ripple">Browse Events</a>
+        </div>
+        <div class="col-lg-5 text-end d-none d-lg-block">
+          <img src="{{ asset('images/hero-people.png') }}" alt="People at events" class="img-fluid rounded" style="max-height:260px; object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <p class="mb-1 upcoming-label">Featured</p>
+        <h2 class="h3">Popular Events</h2>
+      </div>
+      <div class="row g-4">
+        {% for i in 1..6 %}
+          <div class="col-md-6 col-lg-4">
+            <article class="event-card" data-aos="fade-up">
+              <img src="{{ asset('images/event-placeholder.jpg') }}" alt="Demo event {{ i }}">
+              <div class="p-3">
+                <h5 class="mb-1">Event Example {{ i }}</h5>
+                <p class="text-muted small mb-2">Fri, 15 Sep 2025 • City</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <small class="text-muted">Organized by <strong class="text-danger">Vendor</strong></small>
+                  <a class="btn btn-outline-primary btn-sm" href="#">Buy Now</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+{% endblock %}

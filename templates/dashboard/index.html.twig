@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+  <h2 class="mb-4">My Bookings</h2>
+
+  <div class="list-group">
+    {% for r in reservations %}
+      <div class="list-group-item d-flex justify-content-between align-items-center" data-aos="fade-up">
+        <div>
+          <h5 class="mb-1">{{ r.event.title }}</h5>
+          <small class="text-muted">{{ r.bookingDate|date('D, d M Y H:i') }} — Tickets: {{ r.numberOfTickets }}</small>
+        </div>
+        <div>
+          <a href="{{ path('reservation_show', {id: r.id}) }}" class="btn btn-outline-primary btn-sm">View</a>
+        </div>
+      </div>
+    {% else %}
+      <div class="list-group-item">No bookings yet.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

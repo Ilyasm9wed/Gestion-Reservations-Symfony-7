@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-8">
+      <div class="event-card p-3" data-aos="fade-up">
+        <img src="{{ asset(event.imagePath ?: 'images/event-placeholder.jpg') }}" alt="{{ event.title }}">
+        <div class="p-3">
+          <h2>{{ event.title }}</h2>
+          <p class="text-muted small">{{ event.startDate|date('D, d M Y H:i') }} - {{ event.endDate ? event.endDate|date('D, d M Y H:i') : '' }}</p>
+          <p>{{ event.description }}</p>
+          <div class="d-flex gap-2">
+            <a href="{{ path('book_tickets',{id:event.id}) }}" class="btn btn-primary btn-ripple">Book Tickets</a>
+            <a href="#" class="btn btn-outline-secondary">Share</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="col-md-4">
+      <div class="card" data-aos="fade-left">
+        <div class="card-body">
+          <h5 class="card-title">Details</h5>
+          <p class="mb-1"><strong>Capacity:</strong> {{ event.capacity }}</p>
+          <p class="mb-1"><strong>Price:</strong> {{ event.price }} $</p>
+          <p class="mb-3"><strong>Status:</strong> {{ event.status }}</p>
+          <a class="btn btn-outline-primary btn-sm" href="{{ path('book_tickets',{id:event.id}) }}">Reserve Now</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+body {
+    background-color: skyblue;
+}
+
+/* Event card hover effect */
+.event-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.event-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* AOS helper */
+[data-aos] {
+  transition-duration: 0.8s;
+}
+
+/* Ripple */
+.btn-ripple{ position:relative; overflow:hidden; }
+.btn-ripple .ripple{ position:absolute; width:14px; height:14px; background: rgba(255,255,255,0.3); border-radius:50%; transform:translate(-50%,-50%) scale(0); opacity:0; transition: transform .5s, opacity .5s; }
+.btn-ripple .ripple.show{ transform:translate(-50%,-50%) scale(10); opacity:1; }
+
+/* Toast */
+.toast-custom{ background: rgba(0,0,0,0.8); color:#fff; padding:.6rem 1rem; border-radius:.4rem; margin-top:.5rem; opacity:0; transform: translateY(-6px); transition: all .3s; }
+.toast-custom.show{ opacity:1; transform: translateY(0); }
+.toast-custom.toast-success{ background:#198754 }
+.toast-custom.toast-error{ background:#dc3545 }
+
+/* Skeleton */
+.skeleton{ background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%); background-size:200% 100%; animation: loading 1.5s infinite; }
+@keyframes loading{ from{ background-position:200% 0 } to{ background-position:-200% 0 } }
